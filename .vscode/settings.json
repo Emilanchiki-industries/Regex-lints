@@ -11,6 +11,64 @@
     ],
     "dryerLint.ruleSets": [
         {
+            "name": "label command / formatting",
+            "language": [
+                "bat"
+            ],
+            "rules": [
+                {
+                    "name": "Leading spaces before a label name",
+                    "pattern": "(?<=^ *:) +",
+                    "message": "Remove leading spaces before a label name",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "Trailing spaces after a label name",
+                    "pattern": "(?<=^ *: *\\w+) +$",
+                    "message": "Trailing spaces after a label name",
+                    "fix": "",
+                    "severity": "Warning"
+                }
+            ]
+        },
+        {
+            "name": "label command / argument check",
+            "language": [
+                "bat"
+            ],
+            "rules": [
+                {
+                    "name": "Unknown option",
+                    "pattern": "(?<=^ *:[^\\/]*)/\\w+",
+                    "message": "Remove unknown option",
+                    "fix": "",
+                    "severity": "Error"
+                },
+                {
+                    "name": "More than one label",
+                    "pattern": "(?<=^ *: *\\w+\\b *)\\w.+$",
+                    "message": "Remove second and other labels",
+                    "fix": "",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Leading digits in a label name",
+                    "pattern": "(?<=^ *: *)\\d+",
+                    "message": "Remove leading digits from a label name",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "No label name provided",
+                    "pattern": "(?<= *): *$",
+                    "message": "Add a label name",
+                    "fix": ":label",
+                    "severity": "Warning"
+                }
+            ]
+        },
+        {
             "name": "goto and call commands / formatting",
             "language": [
                 "bat"
