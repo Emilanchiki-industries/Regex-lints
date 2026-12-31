@@ -11,6 +11,57 @@
     ],
     "dryerLint.ruleSets": [
         {
+            "name": "goto and call commands / formatting",
+            "language": [
+                "bat"
+            ],
+            "rules": [
+                {
+                    "name": "Leading spaces before a label name",
+                    "pattern": "(?<=^ *(?:goto|call)) {2,}",
+                    "message": "Remove leading spaces before a label name",
+                    "fix": " ",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "Trailing spaces after a label name",
+                    "pattern": "(?<=^ *(?:goto|call) +:? *\\w+) +$",
+                    "message": "Trailing spaces after a label name",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "Spaces between : and a label name",
+                    "pattern": "(?<=^ *(?:goto|call) +:) +(?=\\w)",
+                    "message": "Remove spaces between : and a label name",
+                    "fix": "",
+                    "severity": "Warning"
+                }
+            ]
+        },
+        {
+            "name": "goto and call commands / argument check",
+            "language": [
+                "bat"
+            ],
+            "rules": [
+                {
+                    "name": "More than one label",
+                    "pattern": "(?<=^ *(?:goto|call) +:? *\\w+ +)\\w.+$",
+                    "message": "Remove second and other labels",
+                    "fix": "",
+                    "severity": "Error"
+                },
+                {
+                    "name": "No label name provided",
+                    "pattern": "(?<=^ *(?:goto|call) +): *$",
+                    "message": "Add a label name",
+                    "fix": ":label",
+                    "severity": "Error"
+                }
+            ]
+        },
+        {
             "name": "setlocal command / formatting",
             "language": [
                 "bat"
