@@ -148,7 +148,7 @@
             "rules": [
                 {
                     "name": "Trailing spaces",
-                    "pattern": "(?<=^ *endlocal) +(?=[^ ])",
+                    "pattern": "(?<=^ *endlocal) {2,}(?=[^ ])",
                     "message": "Remove trailing spaces",
                     "fix": " ",
                     "severity": "Warning"
