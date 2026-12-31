@@ -139,6 +139,43 @@
                     "severity": "Error"
                 }
             ]
-        }
+        },
+        {
+            "name": "endlocal command / formatting",
+            "language": [
+                "bat"
+            ],
+            "rules": [
+                {
+                    "name": "Trailing spaces",
+                    "pattern": "(?<=^ *endlocal) +(?=[^ ])",
+                    "message": "Remove trailing spaces",
+                    "fix": " ",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "Trailing spaces",
+                    "pattern": "(?<=^ *endlocal) +$",
+                    "message": "Remove trailing spaces",
+                    "fix": "",
+                    "severity": "Warning"
+                }
+            ]
+        },
+        {
+            "name": "endlocal command / argument check",
+            "language": [
+                "bat"
+            ],
+            "rules": [
+                {
+                    "name": "Unknown argument",
+                    "pattern": "(?<=^ *endlocal +)/?\\w+",
+                    "message": "Remove unknown argument",
+                    "fix": "",
+                    "severity": "Error"
+                }
+            ]
+        },
     ]
 }
