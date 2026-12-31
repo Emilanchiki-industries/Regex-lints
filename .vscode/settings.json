@@ -46,6 +46,13 @@
             ],
             "rules": [
                 {
+                    "name": "Unknown option name",
+                    "pattern": "(?<=^ *(?:goto|call)[^\\/]+)/\\w+",
+                    "message": "Remove unknown option",
+                    "fix": "",
+                    "severity": "Error"
+                },
+                {
                     "name": "More than one label",
                     "pattern": "(?<=^ *(?:goto|call) +:? *\\w+ +)\\w.+$",
                     "message": "Remove second and other labels",
@@ -93,6 +100,13 @@
                     "name": "More than one subcommand",
                     "pattern": "(?<=^ *setlocal +\\w+ +)\\w+.*$",
                     "message": "Remove second and other subcommands",
+                    "fix": "",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Unknown option name",
+                    "pattern": "(?<=^ *setlocal[^\\/]+)/\\w+",
+                    "message": "Remove unknown option",
                     "fix": "",
                     "severity": "Error"
                 },
