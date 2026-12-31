@@ -33,7 +33,7 @@
             ]
         },
         {
-            "name": "setlocal command / options check",
+            "name": "setlocal command / argument check",
             "language": [
                 "bat"
             ],
