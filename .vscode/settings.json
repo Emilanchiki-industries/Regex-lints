@@ -170,28 +170,28 @@
                 },
                 {
                     "name": "Unknown subcommand name",
-                    "pattern": "(?<=^ *setlocal +)(?!(enable|disable)(delayedexpansion|extensions)\\b)\\w+",
+                    "pattern": "(?<=^ *setlocal +)(?!(?:enable|disable)(?:delayedexpansion|extensions)\\b)\\w+",
                     "message": "Convert subcommand to enabledelayedexpansion to make variables expanded at runtime",
                     "fix": "enabledelayedexpansion",
                     "severity": "Error"
                 },
                 {
                     "name": "Unknown subcommand name",
-                    "pattern": "(?<=^ *setlocal +)(?!(enable|disable)(delayedexpansion|extensions)\\b)\\w+",
+                    "pattern": "(?<=^ *setlocal +)(?!(?:enable|disable)(?:delayedexpansion|extensions)\\b)\\w+",
                     "message": "Convert subcommand to disabledelayedexpansion to make variables expanded at parse time",
                     "fix": "disabledelayedexpansion",
                     "severity": "Error"
                 },
                 {
                     "name": "Unknown subcommand name",
-                    "pattern": "(?<=^ *setlocal +)(?!(enable|disable)(delayedexpansion|extensions)\\b)\\w+",
+                    "pattern": "(?<=^ *setlocal +)(?!(?:enable|disable)(?:delayedexpansion|extensions)\\b)\\w+",
                     "message": "Convert subcommand to enableextensions to enable additional features",
                     "fix": "enableextensions",
                     "severity": "Error"
                 },
                 {
                     "name": "Unknown subcommand name",
-                    "pattern": "(?<=^ *setlocal +)(?!(enable|disable)(delayedexpansion|extensions)\\b)\\w+",
+                    "pattern": "(?<=^ *setlocal +)(?!(?:enable|disable)(?:delayedexpansion|extensions)\\b)\\w+",
                     "message": "Convert subcommand to disableextensions to enable additional features",
                     "fix": "disableextensions",
                     "severity": "Error"
