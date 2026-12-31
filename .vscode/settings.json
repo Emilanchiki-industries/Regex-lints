@@ -46,7 +46,7 @@
             ],
             "rules": [
                 {
-                    "name": "Unknown option name",
+                    "name": "Unknown option",
                     "pattern": "(?<=^ *(?:goto|call)[^\\/]+)/\\w+",
                     "message": "Remove unknown option",
                     "fix": "",
@@ -104,7 +104,7 @@
                     "severity": "Error"
                 },
                 {
-                    "name": "Unknown option name",
+                    "name": "Unknown option",
                     "pattern": "(?<=^ *setlocal[^\\/]+)/\\w+",
                     "message": "Remove unknown option",
                     "fix": "",
