@@ -478,6 +478,13 @@
                     "severity": "Error"
                 },
                 {
+                    "name": "Empty backticks",
+                    "pattern": "` *`",
+                    "message": "Remove empty backticks",
+                    "fix": "",
+                    "severity": "Error"
+                },
+                {
                     "name": "Missing backticks around stream mentioned",
                     "pattern": "(?<!`)(std(?:in|out|err))(?!`)",
                     "message": "Add missing backticks around stream mentioned",
