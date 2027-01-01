@@ -5,7 +5,7 @@ Here you can find our custom regular expression based rules for linting differen
 ## Installation
 
 > Prerequisites:
-> - **extensions**: [Dryer Lint extension](https://marketplace.visualstudio.com/items?itemName=pwintz.dryer-lint)
+> - **extensions**: [Dryer Lint extension](https://marketplace.visualstudio.com/items?itemName=pwintz.dryer-lint) (pre-release version)
 
 To make use of our linting rules install extensions from above and then copy just those objects under `dryerLint.ruleSets` which are related to the languages you work with (check `dryerLint.ruleSets.[{index}].language` property). Paste copied objects to your `.vscode/settings.json` file.
 
