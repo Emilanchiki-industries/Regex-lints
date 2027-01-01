@@ -4,18 +4,16 @@ Regex lints are custom regular expression based rules for linting different lang
 
 ## Installation
 
-> Prerequisites:
-> - **extensions**: [Dryer Lint extension](https://marketplace.visualstudio.com/items?itemName=pwintz.dryer-lint) (pre-release version)
+> Questions:
+> - [What to install to be able to apply these linting rules?](https://github.com/Emilanchiki-industries/Recommendations/blob/main/README.md#error-detection)
 
 To make use of our linting rules install extensions from above and then copy just those objects under `dryerLint.ruleSets` which are related to the languages you work with (check `dryerLint.ruleSets.[{index}].language` property). Paste copied objects to your `.vscode/settings.json` file.
 
 ## Demonstration
 
-This is how usage of our linting rules looks like:
+> Questions:
+> - [What to install to match our style of errors / warnings?](https://github.com/Emilanchiki-industries/Recommendations/tree/main#error-highlighting)
+
+This is how usage of our linting rules looks like with extensions from above preinstalled:
 
 ![Batch file linting](./Batch%20file%20linting.png)
-
-To display errors and warnings inline we utilize these extensions:
-
-- [Error Lens](https://marketplace.visualstudio.com/items?itemName=usernamehw.errorlens): to put lint text inline
-- [Error Boxxy](https://marketplace.visualstudio.com/items?itemName=Roman.error-boxxy): to replace squiggly lines with text outlines
