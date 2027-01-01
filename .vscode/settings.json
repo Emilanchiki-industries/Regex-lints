@@ -500,5 +500,20 @@
                 }
             ]
         },
+        {
+            "name": "options",
+            "language": [
+                "markdown"
+            ],
+            "rules": [
+                {
+                    "name": "Invalid option syntax",
+                    "pattern": "---+([^\\- ]+)",
+                    "message": "Remove excessive option dashes",
+                    "fix": "--$1",
+                    "severity": "Error"
+                },
+            ]
+        }
     ]
 }
