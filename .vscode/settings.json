@@ -416,6 +416,55 @@
             ]
         },
         {
+            "name": "metadata",
+            "language": [
+                "markdown"
+            ],
+            "rules": [
+                {
+                    "name": "Leading spaces before metadata",
+                    "pattern": "(?<=^> ) +",
+                    "message": "Remove leading spaces before metadata",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "Trailing spaces after metadata",
+                    "pattern": "(?<=^>.+[^ ]) +$",
+                    "message": "Remove trailing spaces after metadata",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "Invalid metadata tag",
+                    "pattern": "^>(?! *(?:See also|More information) *:)[^:]+:.*",
+                    "message": "Remove invalid metadata tag",
+                    "fix": "",
+                    "severity": "Error"
+                },
+                {    "name": "Invalid metadata tag",
+                    "pattern": "(?<=^>)(?! *(?:See also|More information) *:)[^:]+:",
+                    "message": "Convert invalid metadata tag to See also",
+                    "fix": " See also:",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Invalid metadata tag",
+                    "pattern": "(?<=^>)(?! *(?:See also|More information) *:)[^:]+:",
+                    "message": "Convert invalid metadata tag to More information",
+                    "fix": " More information:",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Empty metadata tag",
+                    "pattern": "^> *(?:[^:]+): *$",
+                    "message": "Remove empty metadata tag",
+                    "fix": "",
+                    "severity": "Error"
+                },
+            ]
+        },
+        {
             "name": "examples",
             "language": [
                 "markdown"
