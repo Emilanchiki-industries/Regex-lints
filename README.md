@@ -11,11 +11,9 @@ To make use of our linting rules install extensions from above and then copy jus
 
 ## Demonstration
 
-This is how usage of our linting rules looks like:
+> Questions:
+> - [How to setup the same style of errors / warnings?](https://github.com/Emilanchiki-industries/Recommendations/tree/main#error-highlighting)
+
+This is how usage of our linting rules looks like with extensions from above preinstalled:
 
 ![Batch file linting](./Batch%20file%20linting.png)
-
-To display errors and warnings inline we utilize these extensions:
-
-- [Error Lens](https://marketplace.visualstudio.com/items?itemName=usernamehw.errorlens): to put lint text inline
-- [Error Boxxy](https://marketplace.visualstudio.com/items?itemName=Roman.error-boxxy): to replace squiggly lines with text outlines
