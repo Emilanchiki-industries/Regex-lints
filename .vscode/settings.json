@@ -427,6 +427,27 @@
                     "message": "Add missing colon",
                     "fix": "$1:",
                     "severity": "Error"
+                },
+                {
+                    "name": "Missing backticks around stream mentioned",
+                    "pattern": "(?<!`)(std(?:in|out|err))(?!`)",
+                    "message": "Add missing backticks around stream mentioned",
+                    "fix": "`$1`",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Left missing backtick around stream mentioned",
+                    "pattern": "(?<!`)(std(?:in|out|err))`",
+                    "message": "Add left missing backtick around stream mentioned",
+                    "fix": "`$1`",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Right missing backtick around stream mentioned",
+                    "pattern": "`(std(?:in|out|err))(?!`)",
+                    "message": "Add right missing backtick around stream mentioned",
+                    "fix": "`$1`",
+                    "severity": "Error"
                 }
             ]
         },
