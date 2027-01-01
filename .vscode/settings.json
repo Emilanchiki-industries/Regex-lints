@@ -190,24 +190,32 @@
             ],
             "rules": [
                 {
+                    "name": "No label name provided",
+                    "pattern": "(?<=^ *(?:goto|call) +): *$",
+                    "message": "Add a label name",
+                    "fix": ":label",
+                    "severity": "Error"
+                }
+            ]
+        },
+        {
+            "name": "goto command / argument check",
+            "language": [
+                "bat"
+            ],
+            "rules": [
+                {
                     "name": "Unknown option",
-                    "pattern": "(?<=^ *(?:goto|call)[^\\/]+)/\\w+",
+                    "pattern": "(?<=^ *goto[^\\/]+)/\\w+",
                     "message": "Remove unknown option",
                     "fix": "",
                     "severity": "Error"
                 },
                 {
                     "name": "More than one label",
-                    "pattern": "(?<=^ *(?:goto|call) +:? *\\w+ +)\\w.+$",
+                    "pattern": "(?<=^ *goto +:? *\\w+ +)\\w.+$",
                     "message": "Remove second and other labels",
                     "fix": "",
-                    "severity": "Error"
-                },
-                {
-                    "name": "No label name provided",
-                    "pattern": "(?<=^ *(?:goto|call) +): *$",
-                    "message": "Add a label name",
-                    "fix": ":label",
                     "severity": "Error"
                 }
             ]
