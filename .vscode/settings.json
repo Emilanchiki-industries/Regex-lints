@@ -330,6 +330,28 @@
             ]
         },
         {
+            "name": "spacing",
+            "language": [
+                "markdown"
+            ],
+            "rules": [
+                {
+                    "name": "Too many spaces",
+                    "pattern": "(?<= ) +",
+                    "message": "Collapse all spaces to one",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "Leading spaces before comma or colon",
+                    "pattern": "(?<=[^ ]) +(?=[,:])",
+                    "message": "Remove leading spaces before comma or colon",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+            ]
+        },
+        {
             "name": "placeholders and mnemonics",
             "language": [
                 "markdown"
