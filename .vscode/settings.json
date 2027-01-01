@@ -11,6 +11,92 @@
     ],
     "dryerLint.ruleSets": [
         {
+            "name": "set command / formatting",
+            "language": [
+                "bat"
+            ],
+            "rules": [
+                {
+                    "name": "Leading spaces before a variable or an option",
+                    "pattern": "(?<=^ *set) {2,}",
+                    "message": "Remove leading spaces before a variable name or an option",
+                    "fix": " ",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "Trailing spaces after an option",
+                    "pattern": "(?<=^ *set[^\"=]+/\\w+ ) +",
+                    "message": "Remove trailing spaces after an option",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "Leading spaces at the beginning of a variable name",
+                    "pattern": "(?<=^ *set[^\"=]+\") +",
+                    "message": "Remove leading spaces at the beginning of a variable name",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "Trailing spaces at the end of a variable name",
+                    "pattern": "(?<=^ *set[^\"=]+\" *\\w+) +",
+                    "message": "Remove trailing spaces at the end of a variable name",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "Trailing spaces at the end of a variable value",
+                    "pattern": "(?<=^ *set[^=]+=[^=]+\\b) +$",
+                    "message": "Remove trailing spaces at the end of a variable value",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+               {
+                    "name": "Trailing spaces at the end of a variable value",
+                    "pattern": "(?<=^ *set[^\"=]+)\\w+=[^ ]+ +$",
+                    "message": "Quote a variable value",
+                    "fix": "\"$0\"",
+                    "severity": "Warning"
+                },
+            ]
+        },
+        {
+            "name": "set command / argument check",
+            "language": [
+                "bat"
+            ],
+            "rules": [
+                {
+                    "name": "More than one option or argument",
+                    "pattern": "(?<=^ *set +/?\\w+ +)/?\\w+[^=\"]+(?=\\b\\w|\")",
+                    "message": "Remove second and other options and arguments",
+                    "fix": "",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Unknown command option",
+                    "pattern": "(?<=^ *set +)/(?![AP]\\b)\\w+",
+                    "message": "Remove unknown option",
+                    "fix": "",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Unknown command option",
+                    "pattern": "(?<=^ *set +)/(?![AP]\\b)\\w+",
+                    "message": "Convert unknown option to /A to interpret mathematical expressions",
+                    "fix": "/A",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Unknown command option",
+                    "pattern": "(?<=^ *set +)/(?![AP]\\b)\\w+",
+                    "message": "Convert unknown option to /P to get user input",
+                    "fix": "/P",
+                    "severity": "Error"
+                },
+            ]
+        },
+        {
             "name": "label command / formatting",
             "language": [
                 "bat"
