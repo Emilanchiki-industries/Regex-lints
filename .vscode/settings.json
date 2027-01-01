@@ -343,9 +343,16 @@
                     "severity": "Warning"
                 },
                 {
-                    "name": "Leading spaces before comma or colon",
-                    "pattern": "(?<=[^ ]) +(?=[,:])",
-                    "message": "Remove leading spaces before comma or colon",
+                    "name": "Leading spaces before comma, colon or backtick",
+                    "pattern": "(?<=[^ ]) +(?=[,:`])",
+                    "message": "Remove leading spaces before comma, colon or backtick",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "Leading spaces after a backtick",
+                    "pattern": "(?<=`) +",
+                    "message": "Remove leading spaces after a backtick",
                     "fix": "",
                     "severity": "Warning"
                 },
