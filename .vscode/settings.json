@@ -205,17 +205,17 @@
             ],
             "rules": [
                 {
-                    "name": "Unknown option",
-                    "pattern": "(?<=^ *goto[^\\/]+)/\\w+",
-                    "message": "Remove unknown option",
+                    "name": "More than one label",
+                    "pattern": "(?<=^ *goto +:? *\\w+ +)\\w.+$",
+                    "message": "Remove second and other labels",
                     "fix": "",
                     "severity": "Error"
                 },
                 {
                     "name": "More than one label",
-                    "pattern": "(?<=^ *goto +:? *\\w+ +)\\w.+$",
-                    "message": "Remove second and other labels",
-                    "fix": "",
+                    "pattern": "^( *)goto( +:? *\\w+ +\\w.+)$",
+                    "message": "Convert goto to call to allow arguments be accepted",
+                    "fix": "$1call$2",
                     "severity": "Error"
                 }
             ]
