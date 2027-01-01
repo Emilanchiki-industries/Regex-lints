@@ -329,5 +329,106 @@
                 }
             ]
         },
+        {
+            "name": "placeholders and mnemonics",
+            "language": [
+                "markdown"
+            ],
+            "rules": [
+                {
+                    "name": "Empty placeholder",
+                    "pattern": "\\{{2} *\\}{2}",
+                    "message": "Remove empty placeholder",
+                    "fix": "",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Invalid placeholder",
+                    "pattern": "(?<!\\{)\\{( *)\\}",
+                    "message": "Double curly braces for placeholder",
+                    "fix": "{{$1}}",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Invalid file or directory placeholder",
+                    "pattern": "\\{{2} *(?:path|path_?to_?\\w+) *\\}{2}",
+                    "message": "Convert to a file placeholder",
+                    "fix": "{{path/to/file}}",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Invalid file or directory placeholder",
+                    "pattern": "\\{{2} *(?:path|path_?to_?\\w+) *\\}{2}",
+                    "message": "Convert to a directory placeholder",
+                    "fix": "{{path/to/directory}}",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Invalid file placeholder",
+                    "pattern": "\\{{2} *(?:file|path_?to_?file|file_?name)(\\.\\w+)? *\\}{2}",
+                    "message": "Correct a file placeholder",
+                    "fix": "{{path/to/file$1}}",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Invalid directory placeholder",
+                    "pattern": "\\{{2} *(directory|folder|path_?to_?(?:directory|folder)|(?:directory|folder)_?name) *\\}{2}",
+                    "message": "Correct a directory placeholder",
+                    "fix": "{{path/to/directory}}",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Invalid mnemonic",
+                    "pattern": "\\[(?![A-Za-z]\\])[^\\]]*\\]",
+                    "message": "Remove invalid mnemonic",
+                    "fix": "",
+                    "severity": "Error"
+                },
+                {
+                    "name": "Empty mnemonic",
+                    "pattern": "\\[ *\\](\\w)",
+                    "message": "Convert first letter of the next word to mnemonic",
+                    "fix": "[$1]",
+                    "severity": "Warning"
+                },
+            ]
+        },
+        {
+            "name": "header",
+            "language": [
+                "markdown"
+            ],
+            "rules": [
+                {
+                    "name": "Leading spaces before header",
+                    "pattern": "(?<=^# ) +",
+                    "message": "Remove leading spaces before header",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+                {
+                    "name": "Trailing spaces after header",
+                    "pattern": "(?<=^#.+[^ ]) +$",
+                    "message": "Remove trailing spaces after header",
+                    "fix": "",
+                    "severity": "Warning"
+                },
+            ]
+        },
+        {
+            "name": "examples",
+            "language": [
+                "markdown"
+            ],
+            "rules": [
+                {
+                    "name": "Missing colon",
+                    "pattern": "(?<=^-[^:]+)([^:\n])$",
+                    "message": "Add missing colon",
+                    "fix": "$1:",
+                    "severity": "Error"
+                }
+            ]
+        },
     ]
 }
