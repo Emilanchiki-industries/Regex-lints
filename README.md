@@ -1,6 +1,6 @@
 # Regex lints
 
-Here you can find our custom regular expression based rules for linting different languages. The goal is to simplify development in languages without proper LSP servers and linters.
+Regex lints are custom regular expression based rules for linting different languages and files. The goal is to simplify development in languages without proper LSP servers and linters. Our linting rules cannot match full-fledged linters with proper file parsing enabled. The goal of this project is to provide some level of IDE-like features understanding pros and cons beforehand. Despite the fact proper linters are less likely to make mistakes implementing them sometimes can be overkill.
 
 ## Installation
 
