@@ -39,7 +39,7 @@
                 },
                 {
                     "name": "Trailing spaces at the end of a variable name",
-                    "pattern": "(?<=^ *set[^\"=]+\" *\\w+) +",
+                    "pattern": "(?<=^ *set[^\"=]+\" *\\w+) +|(?<=^ *set[^=]+\\w+) +(?==)",
                     "message": "Remove trailing spaces at the end of a variable name",
                     "fix": "",
                     "severity": "Warning"
